@@ -78,9 +78,41 @@ footer strong{font-family:"Saira Condensed",sans-serif;font-size:clamp(28px,4vw,
 footer span{font-weight:500}
 @media (max-width:860px){.hero .wrap,.ficha .wrap{grid-template-columns:minmax(0,1fr)}.copy{padding-bottom:0}}
 @media (max-width:600px){.row,.place{grid-template-columns:minmax(0,1fr);gap:6px}.row h3{min-height:0}.grid3{grid-template-columns:minmax(0,1fr)}.cell,.cell+.cell{padding:18px 0;border-right:0;border-bottom:1px solid var(--line)}.btn{flex:1 1 auto;justify-content:center}.c-txt{font-size:17px}}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;color:var(--ink);opacity:.11}
+.bg svg{width:100%;height:100%;display:block}
+body>*:not(.bg){position:relative;z-index:1}
+.ficha{background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.bg .rot{transform-box:fill-box;transform-origin:center;animation:spin 26s linear infinite}
+.bg .rot2{transform-box:fill-box;transform-origin:center;animation:spin 34s linear infinite reverse}
+.bg .trace{stroke-dasharray:1;stroke-dashoffset:1;animation:trace 9s ease-in-out infinite alternate}
+@keyframes trace{to{stroke-dashoffset:0}}
+.bg .speed{animation:speed 2.6s linear infinite}
+@keyframes speed{to{stroke-dashoffset:-300}}
+@media (prefers-reduced-motion:reduce){.bg .rot,.bg .rot2,.bg .trace,.bg .speed{animation:none}.bg .trace{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true">
+  <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+    <defs><pattern id="grilla" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="currentColor" stroke-width=".6"/></pattern></defs>
+    <rect width="1200" height="800" fill="url(#grilla)" opacity=".55"/>
+    <g fill="none" stroke="currentColor" stroke-width="1.6">
+      <g class="rot"><circle cx="1010" cy="170" r="110"/><circle cx="1010" cy="170" r="70"/><circle cx="1010" cy="170" r="14"/><path d="M1010 60V280M900 170H1120M932 92L1088 248M1088 92L932 248"/></g>
+      <g class="rot2"><circle cx="170" cy="660" r="85"/><circle cx="170" cy="660" r="50"/><circle cx="170" cy="660" r="10"/><path d="M170 575V745M85 660H255M110 600L230 720M230 600L110 720"/></g>
+      <g transform="translate(240,300) scale(1.25)">
+        <path class="trace" pathLength="1" d="M100,226 L100,196 C100,186 110,180 124,180 L236,176 C252,156 270,148 296,146 L330,146 L348,166 L430,186 C486,196 530,204 568,214 L572,226 Z"/>
+        <path class="trace" pathLength="1" d="M244,172 L262,134 L302,134 L302,148"/>
+        <path class="trace" pathLength="1" d="M46,140 h78 v12 h-78 z"/>
+        <path class="trace" pathLength="1" d="M526,230 h58 v7 h-58 z"/>
+        <circle class="trace" pathLength="1" cx="150" cy="206" r="38"/>
+        <circle class="trace" pathLength="1" cx="480" cy="212" r="32"/>
+        <circle class="trace" pathLength="1" cx="322" cy="140" r="14"/>
+      </g>
+      <path class="speed" d="M0 470H1200M0 520H1200M0 690H1200" stroke-dasharray="40 260"/>
+      <g stroke-dasharray="6 6"><path d="M297 640H972M297 630V650M972 630V650"/><path d="M1120 380V600M1110 380H1130M1110 600H1130"/><ellipse cx="620" cy="606" rx="400" ry="14"/><path d="M60 300H1140M60 120H700"/></g>
+    </g>
+  </svg>
+</div>
 <header class="band hero">
   <div class="wrap">
     <div class="copy">
